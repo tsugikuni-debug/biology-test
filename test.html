@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology Test for Begum Sahiba 🧬</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-hover: #1b5e20;
+            --text: #2c3e50;
+            --card-bg: #ffffff;
+            --correct-bg: #e8f5e9;
+            --correct-border: #2e7d32;
+            --wrong-bg: #ffebee;
+            --wrong-border: #c62828;
+            --skipped-bg: #fff8e1;
+            --skipped-border: #f57f17;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 680px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #c8e6c9;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        #result-summary {
+            display: none;
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .score-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .stat-item {
+            flex: 1;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .question-card {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-left: 5px solid var(--primary);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .question-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-item label {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .option-item label:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .badge-correct { background: #c8e6c9; color: #2e7d32; }
+        .badge-wrong { background: #ffcdd2; color: #c62828; }
+        .badge-skipped { background: #fff9c4; color: #f57f17; }
+
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background: #f1f8e9;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid #c8e6c9;
+            color: #333;
+        }
+
+        .submit-btn, .restart-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover, .restart-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Biology Test 🧬</h1>
+        <p>Specially curated for Begum Sahiba ✨</p>
+    </div>
+
+    <!-- Result Summary -->
+    <div id="result-summary">
+        <h2>Test Completed! 🎉</h2>
+        <div class="score-display" id="score-text">0 / 30</div>
+        <p id="feedback-text" style="font-size: 1.05rem; font-weight: 600;"></p>
+        
+        <div class="stats-grid">
+            <div class="stat-item" style="color: #2e7d32;">
+                Correct
+                <span id="stat-correct">0</span>
+            </div>
+            <div class="stat-item" style="color: #c62828;">
+                Incorrect
+                <span id="stat-wrong">0</span>
+            </div>
+            <div class="stat-item" style="color: #f57f17;">
+                Not Attended
+                <span id="stat-skipped">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questions Form -->
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="submit" id="submit-btn" class="submit-btn">Submit Test 🎯</button>
+    </form>
+
+    <button id="restart-btn" class="restart-btn" style="display: none;" onclick="location.reload()">Dobara Try Karein 🔄</button>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "1. अमीबा में अलैंगिक जनन किस विधि द्वारा होता है?",
+            options: ["मुकुलन", "द्विखंडन", "बीजाणुजनन", "बहुखंडन"],
+            answer: 1,
+            explanation: "अमीबा में अलैंगिक जनन द्विखंडन (Binary Fission) विधि द्वारा होता है, जिसमें एक कोशिका दो समान संतति कोशिकाओं में विभाजित हो जाती है।"
+        },
+        {
+            question: "2. ईस्ट (Yeast) में अलैंगिक जनन की मुख्य विधि क्या है?",
+            options: ["मुकुलन (Budding)", "खंडीभवन", "पुनरुद्भवन", "द्विखंडन"],
+            answer: 0,
+            explanation: "ईस्ट में अलैंगिक जनन की मुख्य विधि मुकुलन (Budding) है, जिसमें जनक कोशिका पर छोटा उभार (Bud) बनता है।"
+        },
+        {
+            question: "3. पुष्प का कौन-सा भाग नर जननांग कहलाता है?",
+            options: ["स्त्रीकेसर", "पुंकेसर", "पंखुड़ी", "बाह्यदल"],
+            answer: 1,
+            explanation: "पुष्प का पुंकेसर (Stamen) भाग नर जननांग कहलाता है, जो परागकण उत्पन्न करता है।"
+        },
+        {
+            question: "4. परागकोश (Anther) में पाए जाते हैं:",
+            options: ["बाह्यदल", "अंडाशय", "परागकण", "बीजांड"],
+            answer: 2,
+            explanation: "परागकोश (Anther) में परागकण (Pollen Grains) पाए जाते हैं जो नर युग्मक का निर्माण करते हैं।"
+        },
+        {
+            question: "5. निम्नलिखित में से कौन मानव मादा जनन तंत्र का भाग नहीं है?",
+            options: ["अंडाशय", "गर्भाशय", "शुक्रवाहिका", "डिंबवाहिनी (फ़ैलोपियन नलिका)"],
+            answer: 2,
+            explanation: "शुक्रवाहिका (Vas Deferens) नर जनन तंत्र का भाग है, मादा जनन तंत्र का नहीं।"
+        },
+        {
+            question: "6. नर युग्मक (Male gamete) तथा मादा युग्मक (Female gamete) के संलयन को क्या कहते हैं?",
+            options: ["किण्वन", "निषेचन (Fertilization)", "अंकुरण", "परागण"],
+            answer: 1,
+            explanation: "नर एवं मादा युग्मकों के संलयन की प्रक्रिया को निषेचन (Fertilization) कहा जाता है।"
+        },
+        {
+            question: "7. पुष्प का कौन-सा भाग फल (Fruit) में बदलता है?",
+            options: ["परागकोश", "वर्तिकाग्र", "अंडाशय (Ovary)", "बीजांड"],
+            answer: 2,
+            explanation: "निषेचन के पश्चात अंडाशय (Ovary) परिपक्व होकर फल (Fruit) में बदल जाता है।"
+        },
+        {
+            question: "8. निषेचन के बाद बीजांड (Ovule) से क्या बनता है?",
+            options: ["फल", "बीज (Seed)", "फूल", "दलपुंज"],
+            answer: 1,
+            explanation: "निषेचन के बाद बीजांड (Ovule) विकसित होकर बीज (Seed) में बदल जाता है।"
+        },
+        {
+            question: "9. पुष्प का नर जननांग (Male Reproductive Part) क्या कहलाता है?",
+            options: ["पुंकेसर (Stamen)", "स्त्रीकेसर (Pistil)", "वर्तिकाग्र", "अंडाशय"],
+            answer: 0,
+            explanation: "पुष्प के नर जननांग को पुंकेसर (Stamen) कहा जाता है।"
+        },
+        {
+            question: "10. परागकण (Pollen Grain) का परागकोश से निकलकर वर्तिकाग्र (Stigma) तक पहुँचने की क्रिया को क्या कहते हैं?",
+            options: ["निषेचन", "परागण (Pollination)", "अंकुरण", "विखंडन"],
+            answer: 1,
+            explanation: "परागकणों का परागकोश से वर्तिकाग्र तक स्थानांतरण परागण (Pollination) कहलाता है।"
+        },
+        {
+            question: "11. एकलिंगी पुष्प (Unisexual Flower) का उदाहरण कौन-सा है?",
+            options: ["सरसों", "गुड़हल", "पपीता", "गुलाब"],
+            answer: 2,
+            explanation: "पपीता और तरबूज एकलिंगी पुष्प के उदाहरण हैं जिनमें केवल नर या केवल मादा जननांग होते हैं।"
+        },
+        {
+            question: "12. द्विलिंगी/उभयलिंगी (Bisexual Flower) पुष्प का उदाहरण कौन-सा है?",
+            options: ["तरबूज", "पपीता", "गुड़हल (या सरसों)", "मक्का"],
+            answer: 2,
+            explanation: "गुड़हल और सरसों द्विलिंगी पुष्प हैं जिनमें नर और मादा दोनों जननांग एक ही पुष्प में मौजूद होते हैं।"
+        },
+        {
+            question: "13. मानव में शुक्राणु (Sperm) का निर्माण कहाँ होता है?",
+            options: ["गर्भाशय में", "वृषण (Testis) में", "अंडाशय में", "यकृत में"],
+            answer: 1,
+            explanation: "शुक्राणुओं (Sperms) का निर्माण पुरुष के वृषण (Testes) में होता है।"
+        },
+        {
+            question: "14. नर हार्मोन टेस्टोस्टेरोन (Testosterone) का स्राव किसके द्वारा होता है?",
+            options: ["अंडाशय", "लेडिग कोशिकाएँ / वृषण", "थायरॉइड", "पीयूष ग्रंथि"],
+            answer: 1,
+            explanation: "टेस्टोस्टेरोन हार्मोन का स्राव वृषण में स्थित लेडिग कोशिकाओं (Leydig cells) द्वारा होता है।"
+        },
+        {
+            question: "15. मानव मादा में अंडोत्सर्ग (Ovulation) या अंडाणु का निर्माण कहाँ होता है?",
+            options: ["गर्भाशय में", "यकृत में", "अंडाशय (Ovary) में", "योनि में"],
+            answer: 2,
+            explanation: "अंडाणु (Ovum) का निर्माण और अंडोत्सर्ग (Ovulation) की क्रिया अंडाशय (Ovary) में होती है।"
+        },
+        {
+            question: "16. मानव में निषेचन (Fertilization) की क्रिया कहाँ संपन्न होती है?",
+            options: ["गर्भाशय में", "योनि में", "फ़ैलोपियन नलिका (Fallopian Tube/डिंबवाहिनी) में", "अंडाशय में"],
+            answer: 2,
+            explanation: "मानव में निषेचन की क्रिया फ़ैलोपियन नलिका (Fallopian Tube / Ampullary-isthmic junction) में होती है।"
+        },
+        {
+            question: "17. निषेचित अंडाणु (युग्मनज/Zygote) कहाँ रोपित (Implants) होता है?",
+            options: ["अंडाशय में", "गर्भाशय (Uterus) में", "फ़ैलोपियन नलिका में", "वृषण में"],
+            answer: 1,
+            explanation: "निषेचित अंडाणु (युग्मनज) गर्भाशय (Uterus) के एंडोमेट्रियम स्तर में रोपित (Implant) होता है।"
+        },
+        {
+            question: "18. मादा में मासिक चक्र (Menstrual Cycle) की अवधि सामान्यतः कितने दिनों की होती है?",
+            options: ["14 दिन", "28 दिन", "30 दिन", "40 दिन"],
+            answer: 1,
+            explanation: "मानव मादा में मासिक चक्र (Menstrual Cycle) की सामान्य अवधि 28 दिन (28-29 दिन) होती है।"
+        },
+        {
+            question: "19. परखनली शिशु (Test Tube Baby) कार्यक्रम के अंतर्गत ZIFT तकनीक में युग्मनज को कहाँ स्थानांतरित किया जाता है?",
+            options: ["गर्भाशय में", "फ़ैलोपियन नलिका (Fallopian Tube) में", "अंडाशय में", "योनि में"],
+            answer: 1,
+            explanation: "ZIFT (Zygote Intra Fallopian Transfer) में प्रारंभिक भ्रूण (8 ब्लास्टोमियर तक) को फ़ैलोपियन नलिका में स्थानांतरित किया जाता है।"
+        },
+        {
+            question: "20. GIFT (Gamete Intra Fallopian Transfer) तकनीक का प्रयोग उन महिलाओं के लिए किया जाता है जो:",
+            options: ["अंडाणु उत्पन्न नहीं कर सकतीं", "निषेचन नहीं कर सकतीं", "भ्रूण का रोपण नहीं कर सकतीं", "पुरुषों में शुक्राणुओं की कमी हो"],
+            answer: 0,
+            explanation: "GIFT तकनीक का उपयोग उन महिलाओं के लिए किया जाता है जो स्वयं अंडाणु उत्पन्न नहीं कर पातीं, लेकिन निषेचन और रोपण के लिए वातावरण प्रदान कर सकती हैं।"
+        },
+        {
+            question: "21. ताँबा-मोचित अंतःगर्भाशयी युक्ति (Copper-releasing IUD) जैसे CuT का मुख्य कार्य क्या है?",
+            options: ["अंडाणुजनन को रोकना", "शुक्राणुओं की भक्षकाणुक्रिया (Phagocytosis) को बढ़ाना तथा उनकी गतिशीलता कम करना", "मासिक धर्म को रोकना", "गर्भाशय ग्रीवा को बंद करना"],
+            answer: 1,
+            explanation: "Copper-T से निकलने वाले कॉपर आयन शुक्राणुओं की भक्षकाणुक्रिया (Phagocytosis) बढ़ाते हैं और उनकी गतिशीलता (Motility) को कम कर देते हैं।"
+        },
+        {
+            question: "22. निम्नलिखित में से कौन-सा यौन संचारित रोग (STD) पूरी तरह से साध्य (Curable) नहीं है?",
+            options: ["सुजाक (Gonorrhea)", "सिफलिस (Syphilis)", "जननांग हर्पीस (Genital Herpes)", "ट्राइकोमोनिएसिस"],
+            answer: 2,
+            explanation: "हेपेटाइटिस-बी, जननांग हर्पीस (Genital Herpes) और एचआईवी (HIV) संक्रमण पूरी तरह से साध्य (Curable) नहीं हैं।"
+        },
+        {
+            question: "23. सहेली (Saheli) गोलियों के संबंध में कौन-सा कथन सत्य है?",
+            options: ["यह एक स्टेरॉयड-रहित (Non-steroidal) गोली है", "इसे सप्ताह में एक बार लिया जाता है", "इसके दुष्प्रभाव (Side-effects) बहुत कम हैं", "उपर्युक्त सभी"],
+            answer: 3,
+            explanation: "सहेली एक गैर-स्टेरॉयडी, सप्ताह में एक बार ली जाने वाली ओरल पिल है जिसके साइड इफेक्ट्स बहुत कम हैं।"
+        },
+        {
+            question: "24. नर द्वारा उपयोग में लाया जाने वाला कंडोम का लोकप्रिय ब्रांड 'निरोध' किस संस्थान द्वारा विकसित/वितरित किया गया था?",
+            options: ["ISRO", "भारत सरकार का स्वास्थ्य विभाग", "CDRI", "WHO"],
+            answer: 1,
+            explanation: "निरोध भारत सरकार के स्वास्थ्य एवं परिवार कल्याण विभाग द्वारा जन जागरूकता और वितरण हेतु शुरू किया गया था।"
+        },
+        {
+            question: "25. आनुवंशिकी (Genetics) का जनक किसे कहा जाता है?",
+            options: ["चार्ल्स डार्विन", "ग्रेगर जॉन मेंडल (Gregor Johann Mendel)", "लैमार्क", "टी. एच. मॉर्गन"],
+            answer: 1,
+            explanation: "ग्रेगर जॉन मेंडल (Gregor Johann Mendel) को आनुवंशिकी का जनक (Father of Genetics) कहा जाता है।"
+        },
+        {
+            question: "26. मेंडल ने अपने आनुवंशिकी के प्रयोगों के लिए किस पौधे का चयन किया था?",
+            options: ["मीठी मटर (Lathyrus odoratus)", "उद्यान मटर (Pisum sativum)", "सरसों", "गुड़हल"],
+            answer: 1,
+            explanation: "मेंडल ने अपने वंशागति के प्रयोगों के लिए उद्यान मटर (Pisum sativum) का चयन किया था।"
+        },
+        {
+            question: "27. मेंडल के एकसंकर संकरण (Monohybrid Cross) का लक्षण प्ररूपी (Phenotypic) अनुपात क्या होता है?",
+            options: ["1 : 2 : 1", "3 : 1", "9 : 3 : 3 : 1", "2 : 1"],
+            answer: 1,
+            explanation: "Monohybrid cross का फिनोटाइपिक अनुपात 3:1 होता है (जबकि जीनोटाइपिक अनुपात 1:2:1 होता है)।"
+        },
+        {
+            question: "28. द्विसंकर संकरण (Dihybrid Cross) का फिनोटाइपिक अनुपात क्या है?",
+            options: ["9 : 3 : 3 : 1", "1 : 2 : 1", "3 : 1", "9 : 3 : 4"],
+            answer: 0,
+            explanation: "मेंडल के द्विसंकर संकरण (Dihybrid Cross) का फिनोटाइपिक अनुपात 9 : 3 : 3 : 1 होता है।"
+        },
+        {
+            question: "29. अपूर्ण प्रभाविता (Incomplete Dominance) का उदाहरण 'स्नैपड्रैगन' (Antirrhinum) में F2 पीढ़ी का जीनोटाइप और फिनोटाइप अनुपात क्या होता है?",
+            options: ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "2 : 1"],
+            answer: 1,
+            explanation: "अपूर्ण प्रभाविता में F2 पीढ़ी के फिनोटाइपिक और जीनोटाइपिक दोनों अनुपात समान यानी 1:2:1 (लाल : गुलाबी : सफेद) होते हैं।"
+        },
+        {
+            question: "30. मानव में ABO रक्त समूह (Blood Group) किसका उदाहरण प्रस्तुत करता है?",
+            options: ["सह-प्रभाविता (Co-dominance)", "बहु-एलील (Multiple Alleles)", "अपूर्ण प्रभाविता", "(A) एवं (B) दोनों"],
+            answer: 3,
+            explanation: "ABO ब्लड ग्रुप Co-dominance (IA और IB का साथ में प्रकट होना) और Multiple Alleles (IA, IB, i) दोनों का उत्कृष्ट उदाहरण है।"
+        }
+    ];
+
+    const questionsContainer = document.getElementById("questions-container");
+    const quizForm = document.getElementById("quiz-form");
+    const resultSummary = document.getElementById("result-summary");
+    const submitBtn = document.getElementById("submit-btn");
+    const restartBtn = document.getElementById("restart-btn");
+
+    // Render Questions
+    quizData.forEach((q, index) => {
+        const qCard = document.createElement("div");
+        qCard.className = "question-card";
+        qCard.id = `q-card-${index}`;
+
+        let optionsHTML = "";
+        q.options.forEach((opt, optIdx) => {
+            optionsHTML += `
+                <li class="option-item">
+                    <label id="opt-label-${index}-${optIdx}">
+                        <input type="radio" name="q${index}" value="${optIdx}">
+                        <span>${opt}</span>
+                    </label>
+                </li>
+            `;
+        });
+
+        qCard.innerHTML = `
+            <div id="badge-${index}"></div>
+            <div class="question-title">${q.question}</div>
+            <ul class="options-list">${optionsHTML}</ul>
+            <div class="explanation-box" id="exp-${index}">
+                <strong>🤖 AI Explanation:</strong> <br>
+                <span id="exp-text-${index}"></span>
+            </div>
+        `;
+        questionsContainer.appendChild(qCard);
+    });
+
+    // Handle Form Submit
+    quizForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        let correctCount = 0;
+        let wrongCount = 0;
+        let skippedCount = 0;
+
+        quizData.forEach((q, index) => {
+            const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+            const qCard = document.getElementById(`q-card-${index}`);
+            const badgeDiv = document.getElementById(`badge-${index}`);
+            const expBox = document.getElementById(`exp-${index}`);
+            const expText = document.getElementById(`exp-text-${index}`);
+            
+            // Disable all inputs
+            const inputs = document.querySelectorAll(`input[name="q${index}"]`);
+            inputs.forEach(input => input.disabled = true);
+
+            if (!selectedOption) {
+                // Not Attended
+                skippedCount++;
+                badgeDiv.innerHTML = `<span class="status-badge badge-skipped">⚠️ Not Attended</span>`;
+                qCard.style.borderLeftColor = "var(--skipped-border)";
+                expBox.style.display = "block";
+                expText.innerHTML = `Aapne yeh sawaal skip kar diya.<br><b>Sahi Answer:</b> ${q.options[q.answer]}<br><i>${q.explanation}</i>`;
+            } else {
+                const userAns = parseInt(selectedOption.value);
+                if (userAns === q.answer) {
+                    // Correct
+                    correctCount++;
+                    badgeDiv.innerHTML = `<span class="status-badge badge-correct">✅ Correct</span>`;
+                    qCard.style.borderLeftColor = "var(--correct-border)";
+                    
+                    const correctLabel = document.getElementById(`opt-label-${index}-${userAns}`);
+                    correctLabel.style.backgroundColor = "var(--correct-bg)";
+                    correctLabel.style.borderColor = "var(--correct-border)";
+                } else {
+                    // Wrong
+                    wrongCount++;
+                    badgeDiv.innerHTML = `<span class="status-badge badge-wrong">❌ Incorrect</span>`;
+                    qCard.style.borderLeftColor = "var(--wrong-border)";
+                    
+                    const wrongLabel = document.getElementById(`opt-label-${index}-${userAns}`);
+                    wrongLabel.style.backgroundColor = "var(--wrong-bg)";
+                    wrongLabel.style.borderColor = "var(--wrong-border)";
+
+                    const correctLabel = document.getElementById(`opt-label-${index}-${q.answer}`);
+                    correctLabel.style.backgroundColor = "var(--correct-bg)";
+                    correctLabel.style.borderColor = "var(--correct-border)";
+
+                    expBox.style.display = "block";
+                    expText.innerHTML = `Aapka chunav (<b>${q.options[userAns]}</b>) galat tha.<br><b>Sahi Answer:</b> ${q.options[q.answer]}<br><i>${q.explanation}</i>`;
+                }
+            }
+        });
+
+        submitBtn.style.display = "none";
+        restartBtn.style.display = "block";
+        resultSummary.style.display = "block";
+
+        document.getElementById("score-text").innerText = `${correctCount} / ${quizData.length}`;
+        document.getElementById("stat-correct").innerText = correctCount;
+        document.getElementById("stat-wrong").innerText = wrongCount;
+        document.getElementById("stat-skipped").innerText = skippedCount;
+
+        const feedbackText = document.getElementById("feedback-text");
+        if (correctCount === quizData.length) {
+            feedbackText.innerText = "Kya baat hai Begum Sahiba! 100% Perfect Score! 🌟👑";
+        } else if (correctCount >= 18) {
+            feedbackText.innerText = "Bohat achha performance! Sawaalon ka review neeche dekhein. 👍✨";
+        } else {
+            feedbackText.innerText = "Koi baat nahi! AI explanations padhein aur dobara try karein! 💪❤️";
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
